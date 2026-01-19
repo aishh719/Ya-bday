@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ma'am</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(180deg,#ffd6e8,#ff9ebc);
+  overflow-x:hidden;
+}
+
+.container{
+  padding:20px;
+  text-align:center;
+}
+
+.card{
+  background:white;
+  border-radius:25px;
+  padding:25px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+  animation:pop 1.5s ease;
+}
+
+h1{color:#e84393;}
+h2{color:#6c3483;}
+
+p{font-size:16px; line-height:1.6;}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:#e84393;
+  color:white;
+  font-size:16px;
+  margin-top:15px;
+}
+
+/* cake */
+.cake{
+  font-size:80px;
+  animation:bounce 2s infinite;
+}
+
+/* candle flame */
+.flame{
+  animation:flicker 1s infinite;
+}
+
+@keyframes flicker{
+  0%{opacity:1;}
+  50%{opacity:0.6;}
+  100%{opacity:1;}
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+@keyframes pop{
+  from{transform:scale(0.6);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+/* floating hearts & books */
+.float{
+  position:fixed;
+  bottom:-20px;
+  animation:floatUp 7s linear infinite;
+}
+
+@keyframes floatUp{
+  from{bottom:-20px;opacity:1;}
+  to{bottom:120%;opacity:0;}
+}
+
+/* photo gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:15px;
+  object-fit:cover;
+  height:140px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+  <h1>🎉 Happy Birthday 🎉</h1>
+  <h2>Yashaswini Ma’am 🌸</h2>
+
+  <div class="cake">
+    🎂<span class="flame">🕯️</span>
+  </div>
+
+  <p>
+    You are not just a teacher,<br>
+    you are an inspiration and a guiding light 💖
+  </p>
+
+  <button onclick="reveal()">Tap for Magic ✨</button>
+
+  <p id="msg" style="display:none;">
+    🌷 <b>She believed in me when I doubted myself.</b> 🌷<br><br>
+    Thank you for your patience, care,<br>
+    and endless support 💐<br><br>
+    <b>— From Aishu 💕</b>
+  </p>
+</div>
+
+<!-- PHOTO GALLERY -->
+<h2 style="margin-top:25px;">📸 Special Memories</h2>
+
+<div class="gallery">
+  <!-- REPLACE image1.jpg, image2.jpg etc later -->
+  <img src="image1.jpg" alt="Memory 1">
+  <img src="image2.jpg" alt="Memory 2">
+  <img src="image3.jpg" alt="Memory 3">
+  <img src="image4.jpg" alt="Memory 4">
+</div>
+
+</div>
+
+<script>
+function reveal(){
+  document.getElementById("msg").style.display="block";
+  createFloat("❤");
+  createFloat("📚");
+  playMusic();
+}
+
+function createFloat(symbol){
+  for(let i=0;i<20;i++){
+    let el=document.createElement("div");
+    el.className="float";
+    el.innerHTML=symbol;
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(20+Math.random()*20)+"px";
+    el.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8000);
+  }
+}
+
+// piano birthday tune
+function playMusic(){
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const notes=[261.6,261.6,293.7,261.6,349.2,329.6];
+  let t=ctx.currentTime;
+  notes.forEach(n=>{
+    let o=ctx.createOscillator();
+    let g=ctx.createGain();
+    o.frequency.value=n;
+    g.gain.value=0.15;
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(t);
+    o.stop(t+0.4);
+    t+=0.45;
+  });
+}
+</script>
+
+</body>
+</html>
